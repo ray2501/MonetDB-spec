@@ -7,7 +7,7 @@
 # For copyright information, see the file debian/copyright.
 
 %global name MonetDB
-%global version 11.55.7
+%global version 11.55.9
 
 
 # This package contains monetdbd which is a (long running) daemon, so
@@ -24,8 +24,7 @@ Group: Applications/Databases
 License: MPL-2.0
 URL: https://www.monetdb.org/
 BugURL: https://github.com/MonetDB/MonetDB/issues
-Source: https://www.monetdb.org/downloads/sources/Dec2025-SP2/MonetDB-%{version}.tar.xz
-
+Source: https://www.monetdb.org/downloads/sources/Dec2025-SP4/MonetDB-%{version}.tar.xz
 
 BuildRequires: systemd-rpm-macros
 BuildRequires: pkgconfig(systemd)
@@ -341,6 +340,7 @@ developer.
 %{_bindir}/smack01
 %{_bindir}/sqlsample.php
 %{_bindir}/sqlsample.pl
+%{_bindir}/sqlsample.py
 %{_bindir}/streamcat
 %{_bindir}/testcondvar
 
