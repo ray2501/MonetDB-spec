@@ -7,7 +7,7 @@
 # For copyright information, see the file debian/copyright.
 
 %global name MonetDB
-%global version 11.55.9
+%global version 11.55.11
 
 
 # This package contains monetdbd which is a (long running) daemon, so
@@ -24,7 +24,7 @@ Group: Applications/Databases
 License: MPL-2.0
 URL: https://www.monetdb.org/
 BugURL: https://github.com/MonetDB/MonetDB/issues
-Source: https://www.monetdb.org/downloads/sources/Dec2025-SP4/MonetDB-%{version}.tar.xz
+Source: https://www.monetdb.org/downloads/sources/Dec2025-SP5/MonetDB-%{version}.tar.xz
 
 BuildRequires: systemd-rpm-macros
 BuildRequires: pkgconfig(systemd)
@@ -442,6 +442,7 @@ use the monetdb and monetdbd programs to manage your databases
 (recommended), you also need %{name}-SQL.
 
 %pre server
+%{?sysusers_create_package:echo 'u monetdb - "MonetDB Server" /var/lib/monetdb' | systemd-sysusers --replace=%_sysusersdir/monetdb.conf -}
 
 getent group monetdb >/dev/null || groupadd --system monetdb
 if getent passwd monetdb >/dev/null; then
